@@ -1,0 +1,6 @@
+{
+  "name": "Datechnologia - Painel de Gestão",
+  "description": "Painel integrado de gestão financeira, serviços prestados, despesas, lucro, tarefas e cronogramas em tempo real com planilha interativa.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
