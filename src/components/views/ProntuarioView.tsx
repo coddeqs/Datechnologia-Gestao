@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+﻿import React, { useState } from 'react';
 import { 
   Stethoscope, 
   Plus, 
@@ -54,13 +54,11 @@ export const ProntuarioView: React.FC<ProntuarioViewProps> = ({
 
   const [activeTab, setActiveTab] = useState<'evolutions' | 'prescriptions' | 'anamnese'>('evolutions');
 
-  // New prescription form state
   const [newPrescriptionTitle, setNewPrescriptionTitle] = useState('');
   const [newPrescriptionCategory, setNewPrescriptionCategory] = useState<'seguranca' | 'performance' | 'infra' | 'refatoracao' | 'documentacao'>('performance');
   const [newPrescriptionPriority, setNewPrescriptionPriority] = useState<'baixa' | 'media' | 'alta' | 'urgente'>('alta');
   const [newPrescriptionDev, setNewPrescriptionDev] = useState('');
 
-  // Stack editor inline
   const [newTechTag, setNewTechTag] = useState('');
 
   const activeService = services.find(s => s.id === selectedServiceId) || services[0];

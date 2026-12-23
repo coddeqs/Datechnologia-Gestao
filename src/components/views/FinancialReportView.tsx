@@ -1,4 +1,4 @@
-import React from 'react';
+﻿import React from 'react';
 import { 
   FileText, 
   Printer, 
@@ -17,12 +17,10 @@ import { formatCurrency, formatPercent } from '../../utils/formatters';
 export const FinancialReportView: React.FC = () => {
   const { services, expenses, metrics, exportBackupJson } = useData();
 
-  // DRE Calculations
   const receitaBruta = services.reduce((acc, s) => acc + s.grossValue, 0);
   const impostosDeducoes = services.reduce((acc, s) => acc + (s.grossValue * (s.taxRate / 100)), 0);
   const receitaLiquida = receitaBruta - impostosDeducoes;
 
-  // Custos diretos de terceiros alocados a serviços (CSP)
   const custoServicosPrestados = expenses
     .filter(e => e.category === 'Equipe & Terceirizados')
     .reduce((acc, e) => acc + e.amount, 0);
@@ -30,7 +28,6 @@ export const FinancialReportView: React.FC = () => {
   const lucroBruto = receitaLiquida - custoServicosPrestados;
   const margemBruta = receitaLiquida > 0 ? (lucroBruto / receitaLiquida) * 100 : 0;
 
-  // Despesas Operacionais (OPEX)
   const despesasCloud = expenses
     .filter(e => e.category === 'Infraestrutura Cloud')
     .reduce((acc, e) => acc + e.amount, 0);

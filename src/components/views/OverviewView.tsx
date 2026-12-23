@@ -1,4 +1,4 @@
-import React from 'react';
+﻿import React from 'react';
 import { 
   TrendingUp, 
   Receipt, 
@@ -42,19 +42,16 @@ export const OverviewView: React.FC<OverviewViewProps> = ({
 }) => {
   const { services, expenses, tasks, milestones, metrics, getProntuario } = useData();
 
-  // Category aggregations for Revenue
   const revenueByCategory = services.reduce((acc, s) => {
     acc[s.category] = (acc[s.category] || 0) + s.grossValue;
     return acc;
   }, {} as Record<string, number>);
 
-  // Category aggregations for Expenses
   const expensesByCategory = expenses.reduce((acc, e) => {
     acc[e.category] = (acc[e.category] || 0) + e.amount;
     return acc;
   }, {} as Record<string, number>);
 
-  // Tasks & Pending Alerts
   const upcomingTasks = tasks.filter(t => t.status !== 'done').slice(0, 4);
 
   return (

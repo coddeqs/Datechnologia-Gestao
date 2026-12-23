@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+﻿import React, { useState } from 'react';
 import { 
   X, 
   Stethoscope, 
@@ -38,7 +38,6 @@ export const ProntuarioEvolutionModal: React.FC<ProntuarioEvolutionModalProps> =
   const [actionTaken, setActionTaken] = useState<string>('');
   const [commitOrPr, setCommitOrPr] = useState<string>('');
 
-  // Sync if defaultServiceId changes
   React.useEffect(() => {
     if (defaultServiceId) {
       setServiceId(defaultServiceId);
@@ -68,7 +67,6 @@ export const ProntuarioEvolutionModal: React.FC<ProntuarioEvolutionModalProps> =
       commitOrPr: commitOrPr.trim() || undefined,
     });
 
-    // Reset and close
     setTitle('');
     setDescription('');
     setActionTaken('');

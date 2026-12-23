@@ -1,4 +1,4 @@
-import { formatCurrency, formatPercent } from './formatters';
+﻿import { formatCurrency, formatPercent } from './formatters';
 import { SpreadsheetColumn, SpreadsheetCell } from '../types';
 
 /**
@@ -59,7 +59,6 @@ export function evaluateCell(
   if (!rawVal) return '';
   const trimmed = String(rawVal).trim();
 
-  // If it doesn't start with '=', it's a static value
   if (!trimmed.startsWith('=')) {
     return rawVal;
   }
@@ -75,7 +74,6 @@ export function evaluateCell(
   const upper = formula.toUpperCase();
 
   try {
-    // 1. =SOMA(A1:A5) or =SUM(A1:A5)
     const sumMatch = upper.match(/^(?:SOMA|SUM)\(([A-Z]+)(\d+):([A-Z]+)(\d+)\)$/i);
     if (sumMatch) {
       const startCol = columnLetterToIndex(sumMatch[1]);
@@ -92,7 +90,6 @@ export function evaluateCell(
       return sum;
     }
 
-    // 2. =MEDIA(A1:A5) or =AVG(A1:A5)
     const avgMatch = upper.match(/^(?:MEDIA|AVG|AVERAGE)\(([A-Z]+)(\d+):([A-Z]+)(\d+)\)$/i);
     if (avgMatch) {
       const startCol = columnLetterToIndex(avgMatch[1]);
@@ -111,7 +108,6 @@ export function evaluateCell(
       return count > 0 ? sum / count : 0;
     }
 
-    // 3. =LUCRO(A1, B1) or =PROFIT(A1, B1) -> Receita - Custo
     const profitMatch = upper.match(/^(?:LUCRO|PROFIT)\(([A-Z]+)(\d+)\s*,\s*([A-Z]+)(\d+)\)$/i);
     if (profitMatch) {
       const revCol = columnLetterToIndex(profitMatch[1]);
@@ -124,7 +120,6 @@ export function evaluateCell(
       return rev - cost;
     }
 
-    // 4. =MARGEM(A1, B1) or =MARGIN(A1, B1) -> (Receita - Custo) / Receita * 100
     const marginMatch = upper.match(/^(?:MARGEM|MARGIN)\(([A-Z]+)(\d+)\s*,\s*([A-Z]+)(\d+)\)$/i);
     if (marginMatch) {
       const revCol = columnLetterToIndex(marginMatch[1]);
@@ -138,8 +133,6 @@ export function evaluateCell(
       return ((rev - cost) / rev) * 100;
     }
 
-    // 5. Generic expression with cell coordinates e.g. "A1 - B1" or "C2 * 0.06" or "(A1 + A2) / 2"
-    // Replace cell references (like A1, B3, AA10) with their evaluated numeric values
     let expr = formula;
     expr = expr.replace(/\b([A-Z]+)(\d+)\b/gi, (match, colLetters, rowNumber) => {
       const colIdx = columnLetterToIndex(colLetters.toUpperCase());
@@ -148,10 +141,8 @@ export function evaluateCell(
       return String(numVal);
     });
 
-    // Clean comma decimal in Portuguese format inside expression if any
     expr = expr.replace(/(\d+),(\d+)/g, '$1.$2');
 
-    // Safe mathematical evaluation (basic arithmetic only: +, -, *, /, %, (, ))
     if (/^[0-9+\-*/().\s]+$/.test(expr)) {
       // eslint-disable-next-line no-eval
       const result = Function(`'use strict'; return (${expr})`)();

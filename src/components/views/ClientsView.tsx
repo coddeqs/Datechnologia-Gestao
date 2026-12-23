@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+﻿import React, { useState } from 'react';
 import { 
   Users, 
   Plus, 
@@ -81,7 +81,6 @@ export const ClientsView: React.FC<ClientsViewProps> = ({ onSelectView }) => {
       {/* Clients Cards Grid */}
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
         {filteredClients.map((client) => {
-          // Calculate client metrics
           const clientServices = services.filter(s => s.client.toLowerCase() === client.name.toLowerCase());
           const totalBilled = clientServices.reduce((acc, s) => acc + s.grossValue, 0);
           const totalCost = clientServices.reduce((acc, s) => acc + s.costAttributed, 0);

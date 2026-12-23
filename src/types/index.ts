@@ -1,4 +1,4 @@
-export type ServiceCategory = 
+﻿export type ServiceCategory = 
   | 'Desenvolvimento Web/App'
   | 'Cloud & DevOps'
   | 'Inteligência Artificial'
@@ -141,7 +141,6 @@ export interface ClientProfile {
   rating: number; // 1 to 5
 }
 
-// ================= PRONTUÁRIO DE SERVIÇOS DATECHNOLOGIA ================= //
 
 export type ProntuarioEntryType = 
   | 'diagnostico' 

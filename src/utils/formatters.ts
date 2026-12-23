@@ -1,4 +1,4 @@
-export function formatCurrency(value: number): string {
+﻿export function formatCurrency(value: number): string {
   if (isNaN(value) || value === null || value === undefined) return 'R$ 0,00';
   return new Intl.NumberFormat('pt-BR', {
     style: 'currency',
@@ -26,7 +26,6 @@ export function formatDate(dateString: string): string {
 
 export function parseCurrencyInput(input: string): number {
   if (!input) return 0;
-  // Remove R$, whitespace, dots, and replace comma with dot
   const clean = input
     .replace(/[R$\s]/g, '')
     .replace(/\./g, '')

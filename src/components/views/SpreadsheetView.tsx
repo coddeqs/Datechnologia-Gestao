@@ -1,4 +1,4 @@
-import React, { useState, useRef, useEffect, useMemo } from 'react';
+﻿import React, { useState, useRef, useEffect, useMemo } from 'react';
 import { 
   Plus, 
   Trash2, 
@@ -50,7 +50,6 @@ export const SpreadsheetView: React.FC = () => {
   const fileInputRef = useRef<HTMLInputElement>(null);
   const cellInputRef = useRef<HTMLInputElement>(null);
 
-  // Sync selected cell raw value to formula bar
   useEffect(() => {
     if (selectedCell && currentSheet) {
       const cell = currentSheet.rows[selectedCell.row]?.[selectedCell.col];
@@ -58,7 +57,6 @@ export const SpreadsheetView: React.FC = () => {
     }
   }, [selectedCell, currentSheet]);
 
-  // Focus input when editing
   useEffect(() => {
     if (isEditing && cellInputRef.current) {
       cellInputRef.current.focus();
@@ -95,7 +93,6 @@ export const SpreadsheetView: React.FC = () => {
     }
   };
 
-  // Quick insert formula
   const insertFormulaTemplate = (template: string) => {
     if (!selectedCell || !currentSheet) return;
     setFormulaInputValue(template);
@@ -103,7 +100,6 @@ export const SpreadsheetView: React.FC = () => {
     setShowFormulaHelper(false);
   };
 
-  // Export current sheet to CSV
   const handleExportCsv = () => {
     if (!currentSheet) return;
     const headerRow = currentSheet.columns.map(c => `"${c.title}"`).join(',');
@@ -125,7 +121,6 @@ export const SpreadsheetView: React.FC = () => {
     URL.revokeObjectURL(url);
   };
 
-  // Import CSV
   const handleFileUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
     if (file && currentSheet) {
@@ -140,7 +135,6 @@ export const SpreadsheetView: React.FC = () => {
     }
   };
 
-  // Auto calculate stats for bottom bar
   const bottomBarStats = useMemo(() => {
     if (!currentSheet || !selectedCell) return null;
     const colId = selectedCell.col;

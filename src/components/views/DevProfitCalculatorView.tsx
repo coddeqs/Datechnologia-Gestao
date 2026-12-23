@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+﻿import React, { useState } from 'react';
 import { 
   Calculator, 
   TrendingUp, 
@@ -28,7 +28,6 @@ export const DevProfitCalculatorView: React.FC<DevProfitCalculatorViewProps> = (
 }) => {
   const { services, expenses, metrics, addService } = useData();
 
-  // Interactive Simulator States for Datechnologia Devs
   const [simTitle, setSimTitle] = useState('Novo Microsserviço & API Gateway');
   const [simClient, setSimClient] = useState('');
   const [simDevHours, setSimDevHours] = useState<number>(120);
@@ -37,8 +36,6 @@ export const DevProfitCalculatorView: React.FC<DevProfitCalculatorViewProps> = (
   const [simTaxRate, setSimTaxRate] = useState<number>(6.0); // % impostos
   const [simDesiredMargin, setSimDesiredMargin] = useState<number>(45); // % margem líquida desejada
 
-  // Simulation calculations:
-  // GrossValue = (DevCost + InfraCost) / (1 - (TaxRate + DesiredMargin)/100)
   const devLaborCost = simDevHours * simHourlyCost;
   const totalDirectCost = devLaborCost + simInfraCost;
   const deductionRate = (simTaxRate + simDesiredMargin) / 100;
@@ -50,7 +47,6 @@ export const DevProfitCalculatorView: React.FC<DevProfitCalculatorViewProps> = (
   const netHourlyReturn = simDevHours > 0 ? estimatedNetProfit / simDevHours : 0;
   const breakEvenHours = (suggestedGrossPrice - taxAmount - simInfraCost) / (simHourlyCost || 1);
 
-  // Analysis of existing services
   const analyzedServices = services.map(s => {
     const tax = s.grossValue * (s.taxRate / 100);
     const net = s.grossValue - s.costAttributed - tax;

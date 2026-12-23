@@ -1,4 +1,4 @@
-import React, { createContext, useContext, useState, useEffect, useMemo } from 'react';
+﻿import React, { createContext, useContext, useState, useEffect, useMemo } from 'react';
 import {
   ServiceContract,
   ExpenseItem,
@@ -22,19 +22,16 @@ import {
 } from '../data/initialData';
 
 interface DataContextType {
-  // Services
   services: ServiceContract[];
   addService: (service: Omit<ServiceContract, 'id'>) => void;
   updateService: (id: string, service: Partial<ServiceContract>) => void;
   deleteService: (id: string) => void;
 
-  // Expenses
   expenses: ExpenseItem[];
   addExpense: (expense: Omit<ExpenseItem, 'id'>) => void;
   updateExpense: (id: string, expense: Partial<ExpenseItem>) => void;
   deleteExpense: (id: string) => void;
 
-  // Tasks
   tasks: TaskItem[];
   addTask: (task: Omit<TaskItem, 'id'>) => void;
   updateTask: (id: string, task: Partial<TaskItem>) => void;
@@ -42,13 +39,11 @@ interface DataContextType {
   toggleTaskTimer: (id: string) => void;
   toggleSubtask: (taskId: string, subtaskId: string) => void;
 
-  // Milestones
   milestones: ProjectMilestone[];
   addMilestone: (milestone: Omit<ProjectMilestone, 'id'>) => void;
   updateMilestone: (id: string, milestone: Partial<ProjectMilestone>) => void;
   deleteMilestone: (id: string) => void;
 
-  // Spreadsheets
   spreadsheetTabs: SpreadsheetTab[];
   activeSheetId: string;
   setActiveSheetId: (id: string) => void;
@@ -60,12 +55,10 @@ interface DataContextType {
   deleteSheet: (sheetId: string) => void;
   importCsvToSheet: (sheetId: string, csvContent: string) => void;
 
-  // Clients
   clients: ClientProfile[];
   addClient: (client: Omit<ClientProfile, 'id'>) => void;
   updateClient: (id: string, client: Partial<ClientProfile>) => void;
 
-  // Prontuários de Serviços
   prontuarios: Record<string, ServiceProntuario>;
   getProntuario: (serviceId: string) => ServiceProntuario;
   addProntuarioEvolution: (serviceId: string, evolution: Omit<ProntuarioEvolution, 'id'>) => void;
@@ -74,7 +67,6 @@ interface DataContextType {
   toggleProntuarioPrescription: (serviceId: string, prescriptionId: string) => void;
   updateProntuarioDetails: (serviceId: string, details: Partial<ServiceProntuario>) => void;
 
-  // Computed Financials & Dev Metrics
   metrics: {
     totalRevenue: number;
     totalReceived: number;
@@ -102,7 +94,6 @@ interface DataContextType {
     };
   };
 
-  // Reset & Backup
   resetToDefault: () => void;
   exportBackupJson: () => void;
   importBackupJson: (jsonData: string) => boolean;
@@ -158,7 +149,6 @@ export const DataProvider: React.FC<{ children: React.ReactNode }> = ({ children
 
   const [activeSheetId, setActiveSheetId] = useState<string>(() => spreadsheetTabs[0]?.id || 'sheet-1');
 
-  // Sync to LocalStorage
   useEffect(() => {
     localStorage.setItem(STORAGE_KEYS.SERVICES, JSON.stringify(services));
   }, [services]);
@@ -187,7 +177,6 @@ export const DataProvider: React.FC<{ children: React.ReactNode }> = ({ children
     localStorage.setItem(STORAGE_KEYS.PRONTUARIOS, JSON.stringify(prontuarios));
   }, [prontuarios]);
 
-  // Live timer interval for active tasks
   useEffect(() => {
     const interval = setInterval(() => {
       setTasks(prev => {
@@ -212,7 +201,6 @@ export const DataProvider: React.FC<{ children: React.ReactNode }> = ({ children
     return () => clearInterval(interval);
   }, []);
 
-  // Services CRUD
   const addService = (service: Omit<ServiceContract, 'id'>) => {
     const id = 'srv-' + Date.now();
     setServices(prev => [ { ...service, id }, ...prev ]);
@@ -226,7 +214,6 @@ export const DataProvider: React.FC<{ children: React.ReactNode }> = ({ children
     setServices(prev => prev.filter(s => s.id !== id));
   };
 
-  // Expenses CRUD
   const addExpense = (expense: Omit<ExpenseItem, 'id'>) => {
     const id = 'exp-' + Date.now();
     setExpenses(prev => [ { ...expense, id }, ...prev ]);
@@ -240,7 +227,6 @@ export const DataProvider: React.FC<{ children: React.ReactNode }> = ({ children
     setExpenses(prev => prev.filter(e => e.id !== id));
   };
 
-  // Tasks CRUD & Actions
   const addTask = (task: Omit<TaskItem, 'id'>) => {
     const id = 'tsk-' + Date.now();
     setTasks(prev => [ { ...task, id }, ...prev ]);
@@ -290,7 +276,6 @@ export const DataProvider: React.FC<{ children: React.ReactNode }> = ({ children
     }));
   };
 
-  // Milestones CRUD
   const addMilestone = (milestone: Omit<ProjectMilestone, 'id'>) => {
     const id = 'mls-' + Date.now();
     setMilestones(prev => [ ...prev, { ...milestone, id } ]);
@@ -304,7 +289,6 @@ export const DataProvider: React.FC<{ children: React.ReactNode }> = ({ children
     setMilestones(prev => prev.filter(m => m.id !== id));
   };
 
-  // Spreadsheet Updates
   const updateCell = (sheetId: string, rowIndex: number, columnId: string, cellData: Partial<SpreadsheetCell>) => {
     setSpreadsheetTabs(prev => prev.map(sheet => {
       if (sheet.id === sheetId) {
@@ -345,7 +329,6 @@ export const DataProvider: React.FC<{ children: React.ReactNode }> = ({ children
   const addColumn = (sheetId: string, title: string, type: 'text' | 'number' | 'currency' | 'percent') => {
     setSpreadsheetTabs(prev => prev.map(sheet => {
       if (sheet.id === sheetId) {
-        // Find next letter ID
         const nextColIndex = sheet.columns.length;
         let letter = '';
         let temp = nextColIndex;
@@ -443,7 +426,6 @@ export const DataProvider: React.FC<{ children: React.ReactNode }> = ({ children
     }));
   };
 
-  // Clients
   const addClient = (client: Omit<ClientProfile, 'id'>) => {
     const id = 'cli-' + Date.now();
     setClients(prev => [ ...prev, { ...client, id } ]);
@@ -453,7 +435,6 @@ export const DataProvider: React.FC<{ children: React.ReactNode }> = ({ children
     setClients(prev => prev.map(c => c.id === id ? { ...c, ...updated } : c));
   };
 
-  // Prontuários dos Serviços
   const defaultProntuario = (serviceId: string): ServiceProntuario => {
     const s = services.find(x => x.id === serviceId);
     return {
@@ -510,7 +491,6 @@ export const DataProvider: React.FC<{ children: React.ReactNode }> = ({ children
       id: 'evo-' + Date.now()
     };
     
-    // Auto-update hours in service actualHours if hoursSpent is passed
     if (evolution.hoursSpent && evolution.hoursSpent > 0) {
       updateService(serviceId, {
         actualHours: Math.round(((services.find(s => s.id === serviceId)?.actualHours || 0) + evolution.hoursSpent) * 10) / 10
@@ -577,7 +557,6 @@ export const DataProvider: React.FC<{ children: React.ReactNode }> = ({ children
     }));
   };
 
-  // Metrics computation & Dev Calculations
   const metrics = useMemo(() => {
     const totalRevenue = services.reduce((acc, s) => acc + s.grossValue, 0);
     const totalReceived = services.reduce((acc, s) => {
@@ -600,7 +579,6 @@ export const DataProvider: React.FC<{ children: React.ReactNode }> = ({ children
     const totalEstimatedHours = services.reduce((acc, s) => acc + s.estimatedHours, 0);
     const totalActualHours = services.reduce((acc, s) => acc + s.actualHours, 0);
 
-    // Dev specific metrics
     const totalDevHourlyRateEffective = totalActualHours > 0 ? netProfit / totalActualHours : 0;
     const hoursEfficiencyRatio = totalActualHours > 0 ? (totalEstimatedHours / totalActualHours) * 100 : 100;
     const burnOverrunServicesCount = services.filter(s => s.actualHours > s.estimatedHours).length;
@@ -640,7 +618,6 @@ export const DataProvider: React.FC<{ children: React.ReactNode }> = ({ children
     };
   }, [services, expenses, tasks, clients]);
 
-  // Reset & Backup
   const resetToDefault = () => {
     setServices(initialServices);
     setExpenses(initialExpenses);

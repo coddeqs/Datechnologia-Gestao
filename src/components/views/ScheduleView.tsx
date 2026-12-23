@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+﻿import React, { useState } from 'react';
 import { 
   Calendar, 
   Plus, 
@@ -29,7 +29,6 @@ export const ScheduleView: React.FC<ScheduleViewProps> = ({ onOpenMilestoneModal
     return selectedClient === 'all' || m.client === selectedClient;
   });
 
-  // Calculate overall schedule health
   const completedCount = milestones.filter(m => m.progress === 100).length;
   const onTimeCount = milestones.filter(m => m.status === 'em_dia').length;
   const avgProgress = milestones.length > 0 

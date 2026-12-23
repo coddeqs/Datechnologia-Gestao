@@ -1,9 +1,8 @@
-import React, { useState } from 'react';
+﻿import React, { useState } from 'react';
 import { DataProvider } from './context/DataContext';
 import { Header } from './components/Header';
 import { Sidebar } from './components/Sidebar';
 
-// Views
 import { OverviewView } from './components/views/OverviewView';
 import { SpreadsheetView } from './components/views/SpreadsheetView';
 import { ServicesView } from './components/views/ServicesView';
@@ -15,7 +14,6 @@ import { FinancialReportView } from './components/views/FinancialReportView';
 import { ProntuarioView } from './components/views/ProntuarioView';
 import { DevProfitCalculatorView } from './components/views/DevProfitCalculatorView';
 
-// Modals
 import { ServiceModal } from './components/modals/ServiceModal';
 import { ExpenseModal } from './components/modals/ExpenseModal';
 import { TaskModal } from './components/modals/TaskModal';
@@ -29,10 +27,8 @@ function DashboardContent() {
   const [currentView, setCurrentView] = useState<string>('overview');
   const [searchQuery, setSearchQuery] = useState<string>('');
 
-  // Selected Service for Prontuario deep-link
   const [selectedProntuarioServiceId, setSelectedProntuarioServiceId] = useState<string | undefined>(undefined);
 
-  // Modal states
   const [isServiceModalOpen, setIsServiceModalOpen] = useState(false);
   const [serviceToEdit, setServiceToEdit] = useState<ServiceContract | undefined>(undefined);
 
@@ -51,7 +47,6 @@ function DashboardContent() {
   const [isEvolutionModalOpen, setIsEvolutionModalOpen] = useState(false);
   const [evolutionServiceId, setEvolutionServiceId] = useState<string | undefined>(undefined);
 
-  // Handlers for opening modals
   const handleOpenServiceModal = (service?: ServiceContract) => {
     setServiceToEdit(service);
     setIsServiceModalOpen(true);
